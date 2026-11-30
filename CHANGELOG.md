@@ -11,7 +11,7 @@ Released 2026-11-30.
 - Animated images in game descriptions, from PlayGif
 - A store icon beside the Play button for each copy of a game held on several stores, from DuplicateHider. Click one to switch to that copy, double-click to launch it. A copy that is not installed is dimmed and says so in its tooltip
 - Age rating in the stats strip, from Playnite's own age ratings. It replaces the age rating field under More
-- Feature icons in the stats strip, from Library Management, in the icon set chosen in its settings
+- Feature icons in the stats strip, from Library Management, in the icon set chosen in its settings. They follow its setting for showing them, so switching them off there removes the cell too
 - A Languages tab for games Check Localizations has language data for. The README explains where to make its table taller
 
 ### Changed

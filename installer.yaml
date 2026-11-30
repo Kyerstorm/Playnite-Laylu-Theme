@@ -8,7 +8,7 @@ Packages:
       - Animated descriptions from PlayGif: the description now sits where PlayGif can place its renderer
       - A chip per copy of a game from DuplicateHider beside Play; click to switch copy, double-click to launch; a copy that is not installed says so in its tooltip
       - Age rating, from Playnite's own ratings, in the stats strip, in place of the field under More
-      - Feature icons from Library Management in the stats strip
+      - Feature icons from Library Management in the stats strip, hidden when they are switched off in its settings
       - A Languages tab for Check Localizations, shown for games it has languages for
       - The stats strip has a row of its own under the title and actions, left-aligned with the fields, and wraps when it runs out of room
       - Grid view's details panel no longer runs under the filter panel in a narrow window; the stats and tabs wrap to fit instead

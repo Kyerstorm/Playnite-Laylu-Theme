@@ -500,16 +500,21 @@
                                             </StackPanel>
                                             <!-- Feature icons (Library Management): one square icon per feature the game
                                                  has. Height is what those icons take their size from, so only the
-                                                 height is set here. Waits for the extension's HasData, which it sets
-                                                 when it found features for the game -->
+                                                 height is set here. Shows when the extension's icon list is switched on
+                                                 in its settings and it found features for the game (HasData); HasData
+                                                 alone ignores that setting, which would leave a captioned empty cell -->
                                             <StackPanel Margin="14,0,14,0">
                                                 <StackPanel.Style>
                                                     <Style TargetType="StackPanel">
                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                         <Style.Triggers>
-                                                            <DataTrigger Binding="{PluginSettings Plugin=LibraryManagement, Path=HasData, FallbackValue=False}" Value="True">
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{PluginSettings Plugin=LibraryManagement, Path=EnableIntegrationFeatures, FallbackValue=False}" Value="True" />
+                                                                    <Condition Binding="{PluginSettings Plugin=LibraryManagement, Path=HasData, FallbackValue=False}" Value="True" />
+                                                                </MultiDataTrigger.Conditions>
                                                                 <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
+                                                            </MultiDataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </StackPanel.Style>
