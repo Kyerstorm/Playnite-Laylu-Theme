@@ -24,7 +24,7 @@ Released 2026-11-08.
 
 ### Changed
 
-- The stats strip keeps a line of its own under the title and actions, and wraps onto a second line instead of being clipped as it grew
+- The stats strip is a wrapping row under the title and actions, so the cells extensions add drop onto a further line when the strip is wider than the page
 
 ### Fixed
 

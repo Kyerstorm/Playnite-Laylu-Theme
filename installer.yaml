@@ -10,7 +10,7 @@ Packages:
       - Age rating, from Playnite's own ratings, in the stats strip
       - Feature icons from Library Management in the stats strip
       - A Languages tab for Check Localizations
-      - The stats strip keeps a line of its own and wraps instead of being clipped
+      - The stats strip is a wrapping row under the title and actions
       - tools\pack.ps1 finds Toolbox.exe next to a portable Playnite
   - Version: 1.1.1
     RequiredApiVersion: 2.10.0
