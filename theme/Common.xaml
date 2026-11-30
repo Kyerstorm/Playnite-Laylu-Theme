@@ -110,8 +110,29 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Button Command="{Binding SelectCommand}" ToolTip="{Binding SourceName}"
+                                <Button Command="{Binding SelectCommand}"
                                         Cursor="Hand" Focusable="False" Margin="0,0,4,0">
+                                    <!-- The store name, and for a copy that is not installed a second line saying
+                                         so: the drawn-back chip is not the only sign of it. Playnite's own string,
+                                         so it follows the user's language -->
+                                    <Button.ToolTip>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding SourceName}" Style="{StaticResource BaseTextBlockStyle}" />
+                                            <TextBlock Text="{DynamicResource LOCGameIsUnInstalledTitle}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Game.IsInstalled}" Value="False">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </Button.ToolTip>
                                     <Button.InputBindings>
                                         <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding LaunchCommand}" />
                                     </Button.InputBindings>

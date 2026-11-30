@@ -11,6 +11,10 @@ The newest numbered entry must match `Version` in `theme/theme.yaml`; `tools/che
 - The age rating is shown once. 1.2 added it to the stats strip but kept Playnite's own age rating field under **More** as well; that field is gone, and the strip's cell, always in view, is the one place for it
 - In Grid view, the game details panel no longer runs past the library area in a narrow window. It keeps the width saved in Playnite's settings, which is often saved with the window maximized, and in a smaller window it went on under the filter panel, cutting off the stats, the tabs and the description. It is now never wider than the area it sits in, so the stats and tabs wrap onto further lines instead
 
+### Changed
+
+- The DuplicateHider chip of a copy that is not installed says so in its tooltip ("Epic / Not installed"), in Playnite's own words for the user's language, so the drawn-back chip is not the only sign of it
+
 ## 1.2
 
 Released 2026-11-08.
