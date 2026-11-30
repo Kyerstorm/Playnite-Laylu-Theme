@@ -9,6 +9,7 @@ The newest numbered entry must match `Version` in `theme/theme.yaml`; `tools/che
 - The stats strip now always has a line of its own under the title and actions. In 1.2 it was still inside the title's row, so a game with only a few values (four or five cells) showed the strip beside the Play button instead of under it. It is also left-aligned now, starting where the fields column does; the left alignment in 1.2 had no effect for the same reason
 - The Languages tab (Check Localizations) only appears for a game the extension has languages for. In 1.2 it keyed off the extension's setting alone, so every game without data showed an empty tab
 - The age rating is shown once. 1.2 added it to the stats strip but kept Playnite's own age rating field under **More** as well; that field is gone, and the strip's cell, always in view, is the one place for it
+- In Grid view, the game details panel no longer runs past the library area in a narrow window. It keeps the width saved in Playnite's settings, which is often saved with the window maximized, and in a smaller window it went on under the filter panel, cutting off the stats, the tabs and the description. It is now never wider than the area it sits in, so the stats and tabs wrap onto further lines instead
 
 ## 1.2
 

@@ -11,8 +11,14 @@
                     <DockPanel Background="{TemplateBinding Background}"
                                d:DesignWidth="1280" d:DesignHeight="960"
                                d:DataContext="{x:Static DesignMainViewModel.DesignIntance}">
+                        <!-- The details panel keeps the width saved in Playnite's settings, but never more
+                             than the library area: that width is often saved with the window maximized, and in
+                             a narrower window the panel then ran past the area's edge, under the filter panel,
+                             cutting off the stats, the tabs and the description. Capped, it fills the area and
+                             its page wraps to what is visible -->
                         <GridViewGameOverview x:Name="PART_ControlGameView"
                                               Width="{Settings GrdiDetailsWitdh}"
+                                              MaxWidth="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=DockPanel}}"
                                               DockPanel.Dock="{Settings GridViewDetailsPosition}" />                   
                         <Grid DockPanel.Dock="Left">
                             <Grid.RowDefinitions>
