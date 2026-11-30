@@ -390,13 +390,15 @@
                                                 </Button>
                                             </StackPanel>
                                         </StackPanel>
+                                    </WrapPanel>
 
                                         <!-- Stats strip. Playnite hides each PART_Elem cell the game has no value for.
-                                             A WrapPanel, because the strip holds up to ten cells once extensions are
-                                             installed: they drop onto a second line on a narrow window instead of
-                                             being clipped by the page edge -->
-                                        <WrapPanel HorizontalAlignment="Left"
-                                                   VerticalAlignment="Center" Margin="10,8,0,8">
+                                             The StackPanel's second row, so it sits under the title and actions however
+                                             few cells a game has. A WrapPanel, because the strip holds up to ten cells
+                                             once extensions are installed: they drop onto a second line on a narrow
+                                             window instead of being clipped by the page edge. Left-aligned, so it starts
+                                             where the fields column does and does not shift as cells come and go -->
+                                        <WrapPanel HorizontalAlignment="Left" Margin="10,8,0,8">
                                             <StackPanel Name="PART_ElemPlayTime" Margin="14,0,14,0">
                                                 <TextBlock Name="PART_TextPlayTime" Style="{StaticResource LayluStatValue}"
                                                            FontSize="{DynamicResource FontSizeLarger}" />
@@ -556,7 +558,6 @@
                                                 <TextBlock Text="Playing Now" Style="{StaticResource LayluStatCaption}" />
                                             </StackPanel>
                                         </WrapPanel>
-                                    </WrapPanel>
                                     </StackPanel>
                                 </Border>
 
