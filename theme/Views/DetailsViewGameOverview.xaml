@@ -818,16 +818,22 @@
                                             </TabItem>
                                             <!-- Languages: the languages the game is localized in (Check Localizations).
                                                  The extension draws a table with its own column headers, so it gets a tab
-                                                 rather than a row in the page. Its setting decides whether it fills the
-                                                 list at all, and the trigger keys off that -->
+                                                 rather than a row in the page. The tab shows only when the extension's
+                                                 setting fills the list at all and it has languages for this game
+                                                 (HasData), like the DLC tab: the extension collapses its own table when a
+                                                 game has none, which would otherwise leave an empty tab -->
                                             <TabItem Header="Languages">
                                                 <TabItem.Style>
                                                     <Style TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}">
                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                         <Style.Triggers>
-                                                            <DataTrigger Binding="{PluginSettings Plugin=CheckLocalizations, Path=EnableIntegrationListLanguages, FallbackValue=False}" Value="True">
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{PluginSettings Plugin=CheckLocalizations, Path=EnableIntegrationListLanguages, FallbackValue=False}" Value="True" />
+                                                                    <Condition Binding="{PluginSettings Plugin=CheckLocalizations, Path=HasData, FallbackValue=False}" Value="True" />
+                                                                </MultiDataTrigger.Conditions>
                                                                 <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
+                                                            </MultiDataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </TabItem.Style>

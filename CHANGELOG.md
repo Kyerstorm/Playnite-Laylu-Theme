@@ -7,6 +7,7 @@ The newest numbered entry must match `Version` in `theme/theme.yaml`; `tools/che
 ### Fixed
 
 - The stats strip now always has a line of its own under the title and actions. In 1.2 it was still inside the title's row, so a game with only a few values (four or five cells) showed the strip beside the Play button instead of under it. It is also left-aligned now, starting where the fields column does; the left alignment in 1.2 had no effect for the same reason
+- The Languages tab (Check Localizations) only appears for a game the extension has languages for. In 1.2 it keyed off the extension's setting alone, so every game without data showed an empty tab
 
 ## 1.2
 
