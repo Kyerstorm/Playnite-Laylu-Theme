@@ -61,6 +61,8 @@ All optional. Each part appears only when its extension is installed and has som
 
 The height of the article in the News tab is set in News Viewer's own settings ("Maximum height of news notes").
 
+The height of the table in the Languages tab is set in Check Localizations' own settings ("Height", under "Display the list with the available languages"). At its default of 120 the table shows about three languages and scrolls for the rest; raise it to give the table more of the tab.
+
 ## Settings
 
 Install the ThemeModifier extension to change these. Without it, the defaults apply.
