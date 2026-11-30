@@ -25,8 +25,13 @@
                         <StackPanel Name="PART_PanelHost"
                                     d:DataContext="{x:Static DesignMainViewModel.DesignSelectedGameIntance}">
 
+                            <!-- Transparent, not empty, so the whole card takes the pointer by itself. Every
+                                 layer above is click-through and the cover was the only thing that could be hit,
+                                 but ImageRotater hides Playnite's cover behind its own click-through one: the card
+                                 then lost hover (the play button) and right-click -->
                             <Grid Width="{Settings GridItemWidth}"
-                                  Height="{Settings GridItemHeight}">
+                                  Height="{Settings GridItemHeight}"
+                                  Background="Transparent">
                                 <!-- Only the shadow of this black shape is seen. The effect is on a flat
                                      rectangle, not on the cover, and exists only while the card is hovered,
                                      selected or running.

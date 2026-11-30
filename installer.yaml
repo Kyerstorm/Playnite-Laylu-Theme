@@ -12,6 +12,7 @@ Packages:
       - A Languages tab for Check Localizations, shown for games it has languages for
       - The stats strip has a row of its own under the title and actions, left-aligned with the fields, and wraps when it runs out of room
       - Grid view's details panel no longer runs under the filter panel in a narrow window; the stats and tabs wrap to fit instead
+      - Fixed covers losing the play button and right-click menu in Grid view once ImageRotater's cover takes over
       - tools\pack.ps1 finds Toolbox.exe next to a portable Playnite
   - Version: 1.1.1
     RequiredApiVersion: 2.10.0

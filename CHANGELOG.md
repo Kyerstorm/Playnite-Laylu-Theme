@@ -21,6 +21,7 @@ Released 2026-11-30.
 ### Fixed
 
 - In Grid view, the details panel ran under the filter panel when the window was narrow, cutting off the stats, the tabs and the description. It now fits the space and wraps instead
+- In Grid view with ImageRotater, a cover lost its play button and right-click menu once ImageRotater's rotating cover had taken over from Playnite's, which happens after the game is selected. The whole card now takes the pointer
 - `tools\check.ps1` catches a Playnite markup extension inside a style setter, a mistake that stops the theme from loading
 - `tools\pack.ps1` finds `Toolbox.exe` next to a portable Playnite instead of assuming `C:\Games\Playnite`
 
