@@ -4,7 +4,7 @@ The newest numbered entry must match `Version` in `theme/theme.yaml`; `tools/che
 
 ## 1.2
 
-Released 2026-11-08.
+Released 2026-11-30.
 
 ### Added
 
