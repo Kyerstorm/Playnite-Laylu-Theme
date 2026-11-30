@@ -657,8 +657,7 @@
                                                 <Label Name="PART_ElemSeries" Content="{DynamicResource LOCSeriesLabel}" />
                                                 <ItemsControl Name="PART_ItemsSeries" />
 
-                                                <Label Name="PART_ElemAgeRating" Content="{DynamicResource LOCAgeRatingLabel}" />
-                                                <ItemsControl Name="PART_ItemsAgeRatings" />
+                                                <!-- No age rating here: the stats strip shows it, always in view -->
 
                                                 <Label Name="PART_ElemRegion" Content="{DynamicResource LOCRegionLabel}" />
                                                 <ItemsControl Name="PART_ItemsRegions" />
