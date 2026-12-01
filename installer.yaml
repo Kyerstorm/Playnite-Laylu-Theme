@@ -5,7 +5,7 @@ Packages:
     ReleaseDate: 2026-11-30
     PackageUrl: https://github.com/Kyerstorm/Playnite-Laylu-Theme/releases/download/v1.2/Laylu_8766de46-0b2f-4c87-9538-b591f5c6a239_1_2.pthm
     Changelog:
-      - Animated descriptions from PlayGif: the description now sits where PlayGif can place its renderer
+      - Animated images in game descriptions, from PlayGif
       - A chip per copy of a game from DuplicateHider beside Play; click to switch copy, double-click to launch; a copy that is not installed says so in its tooltip
       - Age rating, from Playnite's own ratings, in the stats strip, in place of the field under More
       - Feature icons from Library Management in the stats strip, hidden when they are switched off in its settings
