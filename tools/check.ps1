@@ -3,9 +3,14 @@
 #   1. every theme XAML file is well-formed;
 #   2. Views\GridViewGameOverview.xaml is what tools\sync-grid-page.ps1 generates;
 #   3. the version and the add-on Id agree across theme.yaml, installer.yaml, the add-on
-#      manifest and CHANGELOG.md.
+#      manifest and CHANGELOG.md;
+#   4. Playnite can read installer.yaml and the add-on manifest. Toolbox's own "verify" decides
+#      when Toolbox is found (-Toolbox, PLAYNITE_TOOLBOX or the usual places). Without it, as in
+#      CI, a stricter text check stands in and says so: a release still needs a Toolbox run.
 #
 # Exits with 1 and lists every problem found.
+
+param([string]$Toolbox)
 
 $ErrorActionPreference = 'Stop'
 
@@ -86,6 +91,45 @@ if ($version -and $id) {
         $problems.Add("CHANGELOG.md: newest entry is $changelogVersion, theme.yaml says $version")
     }
     Write-Host "    version $version"
+}
+
+# 4. Manifests Playnite can read. A list item with ": " in it, such as a changelog line, is a
+# YAML mapping, not a string: Playnite then fails to read the whole installer manifest and
+# nobody can install the theme. That is what went wrong in the first 1.2 manifest.
+$manifests = @(@('Installer', 'installer.yaml'), @('Addon', 'manifests\Kyerstorm_Laylu.yaml'))
+. (Join-Path $PSScriptRoot 'find-toolbox.ps1')
+$foundToolbox = Find-Toolbox $Toolbox
+if ($Toolbox -and $foundToolbox -ne $Toolbox) {
+    $problems.Add("Toolbox.exe not found at $Toolbox")
+}
+if ($foundToolbox) {
+    # The Addon check downloads the installer manifest from its InstallerManifestUrl, so it tests
+    # what Playnite users get now: the installer.yaml on GitHub's main, not the local one. Run the
+    # checks again after pushing a new installer.yaml.
+    $before = $problems.Count
+    foreach ($manifest in $manifests) {
+        $output = & $foundToolbox verify $manifest[0] (Join-Path $root $manifest[1]) 2>&1 | Out-String
+        if ($LASTEXITCODE -ne 0) {
+            $detail = ($output -split "`r?`n" | Where-Object { $_ -and $_ -notmatch '^(Toolbox |Copyright|Verifying )' }) -join ' '
+            $where = if ($manifest[0] -eq 'Addon') { ' (this reads the published installer.yaml on GitHub)' } else { '' }
+            $problems.Add("$($manifest[1]): Toolbox verify failed$where. $detail")
+        }
+    }
+    if ($problems.Count -eq $before) { Write-Host '    manifests pass Toolbox verify' }
+} else {
+    # Plain scalars only: no ": " or " #" inside an item, and no YAML indicator at its start
+    foreach ($manifest in $manifests) {
+        $lines = [IO.File]::ReadAllLines((Join-Path $root $manifest[1]))
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            if ($lines[$i] -match '^\s+-\s+(?!\w+:\s)(.*)$') {
+                $item = $Matches[1]
+                if ($item -match ':\s|:$|\s#' -or $item -match '^[\[\]{}&*!|>''"%@`,?:-]') {
+                    $problems.Add("$($manifest[1]): line $($i + 1) is not a plain YAML string, so Playnite cannot read the manifest. Reword it without ': ', ' #' or a leading symbol.")
+                }
+            }
+        }
+    }
+    Write-Host '    manifests checked as text (Toolbox not found; run tools\check.ps1 with Toolbox before a release)'
 }
 
 if ($problems.Count -gt 0) {

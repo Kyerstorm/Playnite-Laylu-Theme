@@ -138,7 +138,7 @@ Toolbox leaves out every file that is identical to Playnite's default theme, so 
 - `theme/Views/GridViewGameOverview.xaml` is generated. Edit `DetailsViewGameOverview.xaml`, then run `tools\sync-grid-page.ps1`.
 - `tools\check.ps1` checks that every XAML file is well-formed, that the generated page is up to date, and that the version agrees across `theme.yaml`, `installer.yaml` and `CHANGELOG.md`. It also runs on every push.
 - `tools\test-motion.ps1` replays the top bar and the trailer fade outside Playnite, with Reduce motion switched at every awkward moment. Run it after touching either: `powershell -STA -ExecutionPolicy Bypass -File tools\test-motion.ps1`.
-- For a release, change the version in those three files together.
+- For a release, change the version in those three files together. With Toolbox found, `tools\check.ps1` also runs Toolbox's `verify` on `installer.yaml` and `manifests\Kyerstorm_Laylu.yaml`; CI has no Toolbox and runs a stricter text check instead. The add-on manifest check reads the published `installer.yaml` on GitHub, so run `tools\check.ps1` once more after pushing a release: if it fails, nobody can install the theme. A changelog line with `: ` in it is the usual cause.
 - [docs/specification.md](docs/specification.md) and [docs/discovery.md](docs/discovery.md) are the original design and its decision history. Changes per release are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence

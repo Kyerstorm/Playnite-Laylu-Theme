@@ -20,31 +20,19 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 if (-not $OutDir) { $OutDir = Join-Path $root 'dist' }
 
-# Playnite runs from wherever it was unpacked, so there is no one place to look. Try, in order:
-# -Toolbox, PLAYNITE_TOOLBOX, then the usual install and portable locations.
-if (-not $Toolbox) {
-    $candidates = New-Object Collections.Generic.List[string]
-    if ($env:PLAYNITE_TOOLBOX) { $candidates.Add($env:PLAYNITE_TOOLBOX) }
-    foreach ($folder in 'C:\Games\Playnite',
-                        (Join-Path $env:USERPROFILE 'Playnite'),
-                        (Join-Path $env:LOCALAPPDATA 'Playnite'),
-                        (Join-Path $env:ProgramFiles 'Playnite'),
-                        (Join-Path ${env:ProgramFiles(x86)} 'Playnite')) {
-        $candidates.Add((Join-Path $folder 'Toolbox.exe'))
-    }
-    $Toolbox = $candidates | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
-    if (-not $Toolbox) {
-        throw ("Toolbox.exe not found. Looked in:`n  " + ($candidates -join "`n  ") +
-               "`nPass -Toolbox 'C:\path\to\Playnite\Toolbox.exe' or set PLAYNITE_TOOLBOX.")
-    }
-    Write-Host "Toolbox: $Toolbox"
-}
-
-if (-not (Test-Path -LiteralPath $Toolbox)) {
+. (Join-Path $PSScriptRoot 'find-toolbox.ps1')
+if ($Toolbox -and -not (Test-Path -LiteralPath $Toolbox)) {
     throw "Toolbox.exe not found at $Toolbox. Pass -Toolbox or set PLAYNITE_TOOLBOX."
 }
+$Toolbox = Find-Toolbox $Toolbox
+if (-not $Toolbox) {
+    throw ("Toolbox.exe not found. Looked in:`n  " + ($ToolboxCandidates -join "`n  ") +
+           "`nPass -Toolbox 'C:\path\to\Playnite\Toolbox.exe' or set PLAYNITE_TOOLBOX.")
+}
+Write-Host "Toolbox: $Toolbox"
 
-& (Join-Path $PSScriptRoot 'check.ps1')
+# The checks include Toolbox's own verification of installer.yaml and the add-on manifest
+& (Join-Path $PSScriptRoot 'check.ps1') -Toolbox $Toolbox
 if ($LASTEXITCODE -ne 0) { throw 'Checks failed; nothing was packaged.' }
 
 $staging = Join-Path ([IO.Path]::GetTempPath()) ("laylu-pack-" + [guid]::NewGuid().ToString('N'))
