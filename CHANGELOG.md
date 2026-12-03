@@ -2,6 +2,17 @@
 
 The newest numbered entry must match `Version` in `theme/theme.yaml`; `tools/check.ps1` enforces it.
 
+## Unreleased (1.3)
+
+### Added
+
+- An option to show HowLongToBeat's time-to-beat bar under the stats strip, above the links: main story, main + extras and completionist as coloured segments with your play time marked on them. Off by default; switch it on under Details in ThemeModifier
+
+### Changed
+
+- The time-to-beat bar is no longer in the Activity tab, which now shows only when GameActivity has data for the game. A page can host the bar only once, so it moved to its own row above the links
+- The title, Play button and the controls beside it start at the left, in line with the fields below, instead of being centred
+
 ## 1.2
 
 Released 2026-11-30.

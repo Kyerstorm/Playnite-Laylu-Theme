@@ -42,7 +42,7 @@ All optional. Each part appears only when its extension is installed and has som
 | ThemeModifier | The settings below |
 | Extra Metadata Loader | Trailer as the details page background; game logo as the title |
 | ThemeExtras | Favourite, completion status and rating on the page; site icons on links |
-| HowLongToBeat | "Time to Beat" in the stats strip; progress bar in the Activity tab |
+| HowLongToBeat | "Time to Beat" in the stats strip; optional time-to-beat bar above the links |
 | Playnite Achievements | Unlocked / total in the stats strip; Achievements tab |
 | GameActivity | Play-time chart in the Activity tab |
 | Screenshot Utilities | Media tab |
@@ -60,6 +60,8 @@ All optional. Each part appears only when its extension is installed and has som
 | PlayGif | Animated images in the game description. The description sits in a Grid inside the page's ScrollViewer, which is the structure PlayGif injects into; without PlayGif the description is Playnite's own |
 
 The height of the article in the News tab is set in News Viewer's own settings ("Maximum height of news notes").
+
+The times written on the time-to-beat bar are HowLongToBeat's own option: in its settings, switch on showing the time on the progress bar and choose inside the bar.
 
 The height of the table in the Languages tab is set in Check Localizations' own settings ("Height", under "Display the list with the available languages"). At its default of 120 the table shows about three languages and scrolls for the rest; raise it to give the table more of the tab.
 
@@ -83,6 +85,7 @@ Install the ThemeModifier extension to change these. Without it, the defaults ap
 | Grid | Star on favourite covers | off |
 | Details | Use the game logo as the title when one exists | on |
 | Details | Dim the title strip and logo while the trailer plays | on |
+| Details | HowLongToBeat time-to-beat bar above the links | off |
 
 Reduce motion covers the theme's own animations. Three kinds of movement belong to something else: the crossfade between background images (Playnite: Settings → Appearance → "Animate background image transitions"), the slide of the notification panel (Playnite's own, a tenth of a second), and trailers and rotating covers (the settings of Extra Metadata Loader and ImageRotater).
 

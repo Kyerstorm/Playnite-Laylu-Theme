@@ -17,3 +17,4 @@ Constants:
 - Details
 - LayluUseLogo: 'Use the game logo as the title when one exists'
 - LayluTrailerFade: 'Dim the title strip and logo while the trailer plays'
+- LayluHltbBar: 'HowLongToBeat time-to-beat bar above the links'

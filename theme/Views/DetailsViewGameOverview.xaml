@@ -267,10 +267,11 @@
                                         </Style>
                                     </Border.Style>
                                     <!-- Two rows: the title and its actions wrap among themselves on the first,
-                                         and the stats strip keeps a line of its own underneath -->
+                                         and the stats strip keeps a line of its own underneath. Both rows are
+                                         left-aligned, so Play starts in line with the fields column below -->
                                     <StackPanel HorizontalAlignment="Center" Margin="32,18,32,18"
                                                 Width="{Binding ActualWidth, ElementName=LayluBodyGrid}">
-                                    <WrapPanel HorizontalAlignment="Center">
+                                    <WrapPanel HorizontalAlignment="Left">
 
                                         <StackPanel VerticalAlignment="Center">
                                             <!-- Text title. Hidden when Extra Metadata Loader shows a logo for this game -->
@@ -697,6 +698,42 @@
                                             </ContentControl>
                                         </Border>
 
+                                        <!-- Time-to-beat bar (HowLongToBeat): main story, main + extras and
+                                             completionist as coloured segments, with play time marked on them. The
+                                             extension draws the bar and its labels into this element. At the top of
+                                             the column, between the stats strip and the links, so it reads as part of
+                                             the stats and stays visible on every tab. A page can host it only once
+                                             (one element per name), so it is not in the Activity tab. Shows when the
+                                             "time-to-beat bar" option is on (off by default; Tag carries it) and the
+                                             extension has data for the game. The times written on the segments are
+                                             the extension's own option ("show time", inside the bar), not the
+                                             theme's. The bar starts at the column's left edge, in line with the
+                                             links; the capped star column keeps the segments readable on a wide
+                                             window instead of stretching across the whole column (a MaxWidth on
+                                             the element itself would centre it) -->
+                                        <Grid Margin="0,0,0,16" Tag="{DynamicResource LayluHltbBar}">
+                                            <Grid.Style>
+                                                <Style TargetType="Grid">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=HasData, FallbackValue=False}" Value="True" />
+                                                                <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </MultiDataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Grid.Style>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" MaxWidth="720" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <ContentControl x:Name="HowLongToBeat_PluginProgressBar" Height="26" Focusable="False"
+                                                            TextBlock.FontSize="{DynamicResource FontSize}" />
+                                        </Grid>
+
                                         <!-- Link chips. A ListBox, not an ItemsControl, so the theme controls the item
                                              container and can draw each link as a chip -->
                                         <StackPanel Name="PART_ElemLinks" Margin="0,0,0,10">
@@ -906,7 +943,8 @@
                                                 </StackPanel>
                                             </TabItem>
 
-                                            <!-- Activity: play-time chart (GameActivity) and time-to-beat bar (HowLongToBeat) -->
+                                            <!-- Activity: play-time chart (GameActivity). The time-to-beat bar
+                                                 (HowLongToBeat) moved above the links in 1.3 -->
                                             <TabItem Header="Activity">
                                                 <TabItem.Style>
                                                     <Style TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}">
@@ -915,25 +953,10 @@
                                                             <DataTrigger Binding="{PluginSettings Plugin=GameActivity, Path=HasData, FallbackValue=False}" Value="True">
                                                                 <Setter Property="Visibility" Value="Visible" />
                                                             </DataTrigger>
-                                                            <DataTrigger Binding="{PluginSettings Plugin=HowLongToBeat, Path=HasData, FallbackValue=False}" Value="True">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </TabItem.Style>
                                                 <StackPanel Margin="0,14,0,0">
-                                                    <ContentControl x:Name="HowLongToBeat_PluginProgressBar" Height="40" Margin="0,0,0,14">
-                                                        <ContentControl.Style>
-                                                            <Style TargetType="ContentControl">
-                                                                <Setter Property="Visibility" Value="Collapsed" />
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{PluginSettings Plugin=HowLongToBeat, Path=HasData, FallbackValue=False}" Value="True">
-                                                                        <Setter Property="Visibility" Value="Visible" />
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </ContentControl.Style>
-                                                    </ContentControl>
                                                     <ContentControl x:Name="GameActivity_PluginChartTime">
                                                         <ContentControl.Style>
                                                             <Style TargetType="ContentControl">

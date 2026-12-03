@@ -26,6 +26,7 @@
     <sys:Boolean x:Key="LayluCardFavouriteMark">False</sys:Boolean>
     <sys:Boolean x:Key="LayluUseLogo">True</sys:Boolean>
     <sys:Boolean x:Key="LayluTrailerFade">True</sys:Boolean>
+    <sys:Boolean x:Key="LayluHltbBar">False</sys:Boolean>
 
     <!-- Laylu tone steps: Base #000000, Surface 1 #0B0B0C, Surface 2 #141416 (inputs), Surface 3 #1D1D20 (popups), hover #26262A, selected #323237 -->
     <Color x:Key="BlackColor">#FF000000</Color>
