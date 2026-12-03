@@ -17,6 +17,7 @@
 
     <!-- Laylu options, exposed through thememodifier.yaml -->
     <sys:Boolean x:Key="LayluTopBarAutoHide">True</sys:Boolean>
+    <sys:Boolean x:Key="LayluSidebarExpanded">False</sys:Boolean>
     <sys:Boolean x:Key="LayluRoundedCovers">True</sys:Boolean>
     <CornerRadius x:Key="LayluCoverCornerRadius">6</CornerRadius>
     <sys:Boolean x:Key="LayluPerformanceMode">False</sys:Boolean>

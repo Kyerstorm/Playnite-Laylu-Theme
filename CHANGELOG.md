@@ -6,6 +6,7 @@ The newest numbered entry must match `Version` in `theme/theme.yaml`; `tools/che
 
 ### Added
 
+- A button under the logo in the sidebar that expands it to show the name of each extension and quick control beside its icon, and collapses it again. The sidebar starts collapsed; ThemeModifier can make it start expanded (General). It returns to that setting each time Playnite starts, because a theme cannot save the last state
 - An option to show HowLongToBeat's time-to-beat bar under the stats strip, above the links: main story, main + extras and completionist as coloured segments with your play time marked on them. Off by default; switch it on under Details in ThemeModifier
 
 ### Changed

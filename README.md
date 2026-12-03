@@ -79,6 +79,7 @@ Install the ThemeModifier extension to change these. Without it, the defaults ap
 | General | Performance mode: no glow, no rounded covers, no trailer background | off |
 | General | Reduce motion: the top bar appears without sliding, and the title strip dims without fading during the trailer | off |
 | General | Hide the top bar until the pointer reaches the top edge | on |
+| General | Sidebar starts expanded, with names beside the icons | off |
 | Grid | Rounded cover corners | on |
 | Grid | Play button on the hovered cover | on |
 | Grid | Glow around the hovered, selected and running cover | on |
@@ -86,6 +87,8 @@ Install the ThemeModifier extension to change these. Without it, the defaults ap
 | Details | Use the game logo as the title when one exists | on |
 | Details | Dim the title strip and logo while the trailer plays | on |
 | Details | HowLongToBeat time-to-beat bar above the links | off |
+
+The button with three lines under the logo expands the sidebar to show each item's name, and collapses it again. Playnite gives a theme nowhere to save that choice, so the sidebar opens the way the setting above says each time Playnite starts. A sidebar at the top or bottom of the window has no names and no such button.
 
 Reduce motion covers the theme's own animations. Three kinds of movement belong to something else: the crossfade between background images (Playnite: Settings → Appearance → "Animate background image transitions"), the slide of the notification panel (Playnite's own, a tenth of a second), and trailers and rotating covers (the settings of Extra Metadata Loader and ImageRotater).
 

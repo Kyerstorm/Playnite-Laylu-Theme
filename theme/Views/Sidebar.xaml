@@ -6,28 +6,44 @@
                     mc:Ignorable="d">
 
     <sys:Boolean x:Key="LayluTrue">True</sys:Boolean>
+    <sys:Boolean x:Key="LayluFalse">False</sys:Boolean>
 
-    <!-- Quick controls at the bottom of the rail. Tag = True marks the active one. -->
+    <!-- Quick controls at the bottom of the rail. Tag = True marks the active one.
+         The icon keeps a 56-wide column of its own. While the rail is expanded (the StackPanel
+         holding the buttons has Tag = True) the button's tooltip text is written beside the icon -->
     <ControlTemplate x:Key="LayluRailButtonTemplate" TargetType="{x:Type ButtonBase}">
         <Grid>
-            <Border Background="{TemplateBinding Background}" />
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="56" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.ColumnSpan="2" Background="{TemplateBinding Background}" />
             <Rectangle x:Name="SelectedBar" Width="3" Height="18"
                        RadiusX="1.5" RadiusY="1.5"
                        HorizontalAlignment="Left" VerticalAlignment="Center"
                        Fill="{DynamicResource GlyphBrush}"
                        Visibility="Collapsed" IsHitTestVisible="False" />
             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <TextBlock x:Name="Label" Grid.Column="1" Visibility="Collapsed"
+                       Text="{Binding ToolTip, RelativeSource={RelativeSource TemplatedParent}}"
+                       Margin="2,0,14,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       FontFamily="{DynamicResource FontFamily}" FontSize="{DynamicResource FontSize}"
+                       Foreground="{TemplateBinding Foreground}" />
         </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="Tag" Value="{StaticResource LayluTrue}">
                 <Setter Property="Visibility" Value="Visible" TargetName="SelectedBar" />
             </Trigger>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=StackPanel}}" Value="True">
+                <Setter Property="Visibility" Value="Visible" TargetName="Label" />
+            </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
     <Style x:Key="LayluRailButton" TargetType="{x:Type ButtonBase}">
         <Setter Property="Width" Value="56" />
         <Setter Property="Height" Value="38" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}" />
         <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
@@ -40,6 +56,13 @@
                 <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
             </Trigger>
+            <!-- Expanded rail: the button spans the rail, and its name is already written beside
+                 the icon, so the tooltip would only repeat it -->
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=StackPanel}}" Value="True">
+                <Setter Property="Width" Value="Auto" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="ToolTipService.IsEnabled" Value="False" />
+            </DataTrigger>
         </Style.Triggers>
     </Style>
 
@@ -52,14 +75,27 @@
                             x:Name="BorderContentHolder" Margin="{TemplateBinding Padding}">
                         <DockPanel x:Name="DockContentHolder">
                             <Border x:Name="PART_ElemMainMenu" Background="Transparent"
-                                    Width="56" Height="48" Margin="0,0,0,5"
+                                    Width="56" Height="48" Margin="0,0,0,5" HorizontalAlignment="Left"
                                     DockPanel.Dock="Top" Padding="13,9,13,9" Cursor="Hand"
                                     WindowChrome.IsHitTestVisibleInChrome="True">
                                 <Image Source="{ThemeFile 'Images/applogo.png'}"
                                        RenderOptions.BitmapScalingMode="Fant" />
                             </Border>
 
-                            <StackPanel x:Name="LayluQuickControls" DockPanel.Dock="Bottom" Margin="0,5,0,8">
+                            <!-- Expand / collapse: writes each item's name beside its icon. Checked = expanded.
+                                 It starts from the "sidebar starts expanded" option every time Playnite opens:
+                                 a theme has nowhere to save the last state. Three lines drawn as a path, so it
+                                 does not depend on an icon font. Hidden for a sidebar at the top or bottom -->
+                            <ToggleButton x:Name="LayluExpandToggle" DockPanel.Dock="Top" Margin="0,0,0,5"
+                                          IsChecked="{DynamicResource LayluSidebarExpanded}"
+                                          ToolTip="Show names" Style="{StaticResource LayluRailButton}">
+                                <Path Data="M0,0.75 H16 M0,6 H16 M0,11.25 H16" StrokeThickness="1.5"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}" />
+                            </ToggleButton>
+
+                            <StackPanel x:Name="LayluQuickControls" DockPanel.Dock="Bottom" Margin="0,5,0,8"
+                                        Tag="{Binding IsChecked, ElementName=LayluExpandToggle}">
                                 <ToggleButton IsChecked="{Settings NotificationPanelVisible, Mode=TwoWay}"
                                               ToolTip="{DynamicResource LOCNotifications}">
                                     <ToggleButton.Style>
@@ -201,11 +237,21 @@
                             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Hidden"
                                           DockPanel.Dock="Top" CanContentScroll="True"
                                           x:Name="ScrollSidebarItems">
-                                <StackPanel x:Name="PART_PanelSideBarItems" Orientation="Vertical" />
+                                <!-- Tag tells each SidebarItem whether to write its name (SidebarItem.xaml) -->
+                                <StackPanel x:Name="PART_PanelSideBarItems" Orientation="Vertical"
+                                            Tag="{Binding IsChecked, ElementName=LayluExpandToggle}" />
                             </ScrollViewer>
                         </DockPanel>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <!-- Expanded: the rail widens to fit the names, within limits, and long names
+                             are trimmed instead of scrolling sideways -->
+                        <Trigger Property="IsChecked" Value="True" SourceName="LayluExpandToggle">
+                            <Setter Property="MinWidth" Value="190" TargetName="BorderContentHolder" />
+                            <Setter Property="MaxWidth" Value="240" TargetName="BorderContentHolder" />
+                            <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" TargetName="ScrollSidebarItems" />
+                            <Setter Property="ToolTip" Value="Hide names" TargetName="LayluExpandToggle" />
+                        </Trigger>
                         <DataTrigger Binding="{Settings SidebarPosition}" Value="Right">
                             <Setter Property="Padding" Value="0,25,0,0" />
                             <Setter Property="Margin" Value="0,0,0,5" TargetName="PART_ElemMainMenu" />
@@ -219,6 +265,9 @@
                             <Setter Property="Margin" Value="0,0,100,0" TargetName="ScrollSidebarItems" />
                             <Setter Property="Orientation" Value="Horizontal" TargetName="PART_PanelSideBarItems" />
                             <Setter Property="Visibility" Value="Collapsed" TargetName="LayluQuickControls" />
+                            <!-- No names on a horizontal bar: the toggle goes, and the rail stays collapsed -->
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="LayluExpandToggle" />
+                            <Setter Property="IsChecked" Value="{StaticResource LayluFalse}" TargetName="LayluExpandToggle" />
                         </DataTrigger>
                         <DataTrigger Binding="{Settings SidebarPosition}" Value="Bottom">
                             <Setter Property="Margin" Value="0,0,5,0" TargetName="PART_ElemMainMenu" />
@@ -227,6 +276,8 @@
                             <Setter Property="DockPanel.Dock" Value="Left" TargetName="ScrollSidebarItems" />
                             <Setter Property="Orientation" Value="Horizontal" TargetName="PART_PanelSideBarItems" />
                             <Setter Property="Visibility" Value="Collapsed" TargetName="LayluQuickControls" />
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="LayluExpandToggle" />
+                            <Setter Property="IsChecked" Value="{StaticResource LayluFalse}" TargetName="LayluExpandToggle" />
                         </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

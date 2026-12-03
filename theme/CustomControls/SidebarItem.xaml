@@ -12,18 +12,30 @@
         <Setter Property="Height" Value="44" />
         <Setter Property="Template">
             <Setter.Value>
+                <!-- The icon keeps a 56-wide column of its own. While the sidebar is expanded
+                     (Views\Sidebar.xaml sets Tag = True on the StackPanel holding the items) the item's
+                     name is written beside the icon and the item spans the rail -->
                 <ControlTemplate TargetType="{x:Type SidebarItem}">
                     <Grid>
-                        <ProgressBar x:Name="PART_ProgressStatus"
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="56" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ProgressBar x:Name="PART_ProgressStatus" Grid.ColumnSpan="2"
                                      BorderThickness="0" Background="Transparent"
                                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
-                        <Border Background="{TemplateBinding Background}"
-                                Padding="{Binding IconPadding}">
+                        <Border Grid.ColumnSpan="2" Background="{TemplateBinding Background}" />
+                        <Border Padding="{Binding IconPadding}">
                             <Viewbox>
                                 <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
                             </Viewbox>
                         </Border>
-                        <Rectangle x:Name="SelectedBar" Width="3" Height="20"
+                        <TextBlock x:Name="Label" Grid.Column="1" Visibility="Collapsed"
+                                   Text="{Binding Title}"
+                                   Margin="2,0,14,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                   FontFamily="{DynamicResource FontFamily}" FontSize="{DynamicResource FontSize}"
+                                   Foreground="{TemplateBinding Foreground}" />
+                        <Rectangle x:Name="SelectedBar" Grid.ColumnSpan="2" Width="3" Height="20"
                                    RadiusX="1.5" RadiusY="1.5"
                                    HorizontalAlignment="Left" VerticalAlignment="Center"
                                    Fill="{DynamicResource GlyphBrush}"
@@ -32,6 +44,9 @@
                     <ControlTemplate.Triggers>
                         <DataTrigger Binding="{Binding Selected}" Value="True">
                             <Setter Property="Visibility" Value="Visible" TargetName="SelectedBar" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=StackPanel}}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" TargetName="Label" />
                         </DataTrigger>
                         <DataTrigger Binding="{Settings SidebarPosition}" Value="Right">
                             <Setter Property="HorizontalAlignment" Value="Right" TargetName="SelectedBar" />
@@ -48,6 +63,9 @@
                 <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
             </Trigger>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=StackPanel}}" Value="True">
+                <Setter Property="Width" Value="Auto" />
+            </DataTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="Content" Value="{x:Null}" />
