@@ -2,7 +2,9 @@
 
 The newest numbered entry must match `Version` in `theme/theme.yaml`; `tools/check.ps1` enforces it.
 
-## Unreleased (1.3)
+## 1.2.1
+
+Released 2026-12-04.
 
 ### Added
 

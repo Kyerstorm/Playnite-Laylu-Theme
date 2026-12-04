@@ -944,7 +944,7 @@
                                             </TabItem>
 
                                             <!-- Activity: play-time chart (GameActivity). The time-to-beat bar
-                                                 (HowLongToBeat) moved above the links in 1.3 -->
+                                                 (HowLongToBeat) moved above the links in 1.2.1 -->
                                             <TabItem Header="Activity">
                                                 <TabItem.Style>
                                                     <Style TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}">

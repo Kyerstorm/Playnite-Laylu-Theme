@@ -1,5 +1,14 @@
 AddonId: Laylu_8766de46-0b2f-4c87-9538-b591f5c6a239
 Packages:
+  - Version: 1.2.1
+    RequiredApiVersion: 2.10.0
+    ReleaseDate: 2026-12-04
+    PackageUrl: https://github.com/Kyerstorm/Playnite-Laylu-Theme/releases/download/v1.2.1/Laylu_8766de46-0b2f-4c87-9538-b591f5c6a239_1_2_1.pthm
+    Changelog:
+      - A button under the logo expands the sidebar to show each item's name beside its icon; it starts collapsed, or expanded if set in ThemeModifier
+      - Optional HowLongToBeat time-to-beat bar above the links on the game page, off by default; the times on it follow HowLongToBeat's own settings
+      - The title, Play button and the controls beside it now start at the left, in line with the fields below
+      - The time-to-beat bar has left the Activity tab, which now shows only for games with GameActivity data
   - Version: 1.2
     RequiredApiVersion: 2.10.0
     ReleaseDate: 2026-11-30
