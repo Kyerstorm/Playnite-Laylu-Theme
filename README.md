@@ -47,7 +47,6 @@ All optional. Each part appears only when its extension is installed and has som
 | GameActivity | Play-time chart in the Activity tab |
 | Screenshot Utilities | Media tab |
 | News Viewer | News tab |
-| Universal Steam Player Count | "Playing Now" in the stats strip |
 | Review Viewer | Reviews tab |
 | CheckDlc | DLC tab |
 | Game Relations | Related tab |
@@ -84,6 +83,7 @@ Install the ThemeModifier extension to change these. Without it, the defaults ap
 | Grid | Play button on the hovered cover | on |
 | Grid | Glow around the hovered, selected and running cover | on |
 | Grid | Star on favourite covers | off |
+| Grid | Live Steam player count on the hovered cover, from Steam News and Players Viewer | on |
 | Details | Use the game logo as the title when one exists | on |
 | Details | Dim the title strip and logo while the trailer plays | on |
 | Details | HowLongToBeat time-to-beat bar above the links | off |

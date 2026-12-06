@@ -127,15 +127,61 @@
                                         BorderThickness="2" BorderBrush="{DynamicResource GlyphBrush}"
                                         Visibility="Collapsed" />
 
-                                <!-- Running marker, so the state does not depend on the glow alone -->
-                                <Border x:Name="RunningMark" Visibility="Collapsed" IsHitTestVisible="False"
-                                        HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8"
-                                        Padding="6,2,7,2" CornerRadius="9"
-                                        Background="{DynamicResource PositiveRatingBrush}">
-                                    <TextBlock Text="&#xec74;" FontFamily="{StaticResource FontIcoFont}"
-                                               FontSize="{DynamicResource FontSizeSmall}"
-                                               Foreground="{DynamicResource TextBrushDark}" />
-                                </Border>
+                                <!-- Top-left stack: the running marker, then the player count under it -->
+                                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8">
+                                    <!-- Running marker, so the state does not depend on the glow alone -->
+                                    <Border x:Name="RunningMark" Visibility="Collapsed" IsHitTestVisible="False"
+                                            HorizontalAlignment="Left" Margin="0,0,0,4"
+                                            Padding="6,2,7,2" CornerRadius="9"
+                                            Background="{DynamicResource PositiveRatingBrush}">
+                                        <TextBlock Text="&#xec74;" FontFamily="{StaticResource FontIcoFont}"
+                                                   FontSize="{DynamicResource FontSizeSmall}"
+                                                   Foreground="{DynamicResource TextBrushDark}" />
+                                    </Border>
+
+                                    <!-- Live Steam player count from Steam News and Players Viewer, on the hovered
+                                         cover. Tag carries the option. Collapsed until hover, and collapsed for good
+                                         when the extension is missing. The extension draws nothing for a game it has
+                                         no count for. The implicit Button style turns its button into a pill -->
+                                    <ContentControl x:Name="NewsViewer_PlayersInGameViewerControl"
+                                                    Tag="{DynamicResource LayluCardPlayerCount}"
+                                                    HorizontalAlignment="Left"
+                                                    Focusable="False" IsTabStop="False"
+                                                    Visibility="Collapsed">
+                                        <ContentControl.Resources>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Cursor" Value="Hand" />
+                                                <Setter Property="Focusable" Value="False" />
+                                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+                                                <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}" />
+                                                <Setter Property="FontWeight" Value="SemiBold" />
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border x:Name="Pill" Background="{DynamicResource PopupBackgroundBrush}"
+                                                                    CornerRadius="9" Padding="7,2,8,2" SnapsToDevicePixels="True">
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <Ellipse Width="7" Height="7" Margin="0,0,6,0" VerticalAlignment="Center"
+                                                                             Fill="{DynamicResource PositiveRatingBrush}" />
+                                                                    <ContentPresenter VerticalAlignment="Center" />
+                                                                    <TextBlock x:Name="PlayingSuffix" Text=" playing" FontWeight="Normal"
+                                                                               VerticalAlignment="Center"
+                                                                               Foreground="{DynamicResource TextBrushDarker}" />
+                                                                </StackPanel>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="Pill" Property="Background" Value="{DynamicResource HoverBrush}" />
+                                                                    <Setter TargetName="PlayingSuffix" Property="Foreground" Value="{DynamicResource TextBrush}" />
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ContentControl.Resources>
+                                    </ContentControl>
+                                </StackPanel>
 
                                 <StackPanel Orientation="Horizontal" Name="GameControls" Visibility="Collapsed"
                                             Tag="{DynamicResource LayluCardPlayButton}"
@@ -207,6 +253,7 @@
                             <Setter Property="Visibility" Value="Visible" TargetName="BorderMouseOver"/>
                             <Setter Property="Visibility" Value="Visible" TargetName="GameControls"/>
                             <Setter Property="Visibility" Value="Visible" TargetName="Glow"/>
+                            <Setter Property="Visibility" Value="Visible" TargetName="NewsViewer_PlayersInGameViewerControl"/>
                         </Trigger>
                         <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True">
                             <Setter Property="Visibility" Value="Visible" TargetName="SelectionBorder"/>
@@ -217,6 +264,12 @@
                         <Trigger SourceName="GameControls" Property="Tag" Value="{StaticResource False}">
                             <Setter Property="Visibility" Value="Collapsed" TargetName="GameControls"/>
                         </Trigger>
+                        <Trigger SourceName="NewsViewer_PlayersInGameViewerControl" Property="Tag" Value="{StaticResource False}">
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="NewsViewer_PlayersInGameViewerControl"/>
+                        </Trigger>
+                        <DataTrigger Binding="{PluginStatus Plugin=NewsViewer_15e03ffe-90f6-4e8e-bd4d-94514777481d, Status=Installed}" Value="False">
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="NewsViewer_PlayersInGameViewerControl"/>
+                        </DataTrigger>
                         <Trigger SourceName="DimOverlay" Property="Tag" Value="{StaticResource False}">
                             <Setter Property="Visibility" Value="Collapsed" TargetName="Glow"/>
                             <Setter Property="Visibility" Value="Collapsed" TargetName="RunningGlow"/>

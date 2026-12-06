@@ -527,42 +527,7 @@
                                             <!-- System Checker is deliberately not hosted. Its element draws one
                                                  glyph from a font resource named CommonFont that the plugin uses but
                                                  never defines, so the cell rendered and the glyph did not. -->
-                                            <!-- Players online right now (Universal Steam Player Count); the extension draws the number -->
-                                            <StackPanel Margin="14,0,14,0">
-                                                <StackPanel.Style>
-                                                    <Style TargetType="StackPanel">
-                                                        <Setter Property="Visibility" Value="Collapsed" />
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{PluginSettings Plugin=SteamPlayerCount, Path=PlayerCountAvailable, FallbackValue=False}" Value="True">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </StackPanel.Style>
-                                                <ContentControl x:Name="SteamPlayerCount_PlayerCountControl" Focusable="False"
-                                                                HorizontalAlignment="Center">
-                                                    <!-- The extension's element is a Button. Here it is drawn as plain text,
-                                                         the same as the other stat values; it stays clickable -->
-                                                    <ContentControl.Resources>
-                                                        <Style TargetType="Button">
-                                                            <Setter Property="Cursor" Value="Hand" />
-                                                            <Setter Property="Focusable" Value="False" />
-                                                            <Setter Property="Template">
-                                                                <Setter.Value>
-                                                                    <ControlTemplate TargetType="Button">
-                                                                        <Border Background="Transparent">
-                                                                            <TextBlock Style="{StaticResource LayluStatValue}"
-                                                                                       FontSize="{DynamicResource FontSizeLarger}"
-                                                                                       Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
-                                                                        </Border>
-                                                                    </ControlTemplate>
-                                                                </Setter.Value>
-                                                            </Setter>
-                                                        </Style>
-                                                    </ContentControl.Resources>
-                                                </ContentControl>
-                                                <TextBlock Text="Playing Now" Style="{StaticResource LayluStatCaption}" />
-                                            </StackPanel>
+                                            <!-- No "Playing Now" cell: the live player count is on the hovered cover in Grid view -->
                                         </WrapPanel>
                                     </StackPanel>
                                 </Border>

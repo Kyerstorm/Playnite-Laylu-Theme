@@ -2,6 +2,16 @@
 
 The newest numbered entry must match `Version` in `theme/theme.yaml`; `tools/check.ps1` enforces it.
 
+## Unreleased (1.2.2)
+
+### Added
+
+- The number of people playing a Steam game right now, in a pill at the top left of the hovered cover in Grid view, from Steam News and Players Viewer. It shows only for games the extension has a count for. On by default; switch it off under Grid in ThemeModifier
+
+### Removed
+
+- "Playing Now" from the stats strip on the details page. Universal Steam Player Count is no longer used
+
 ## 1.2.1
 
 Released 2026-12-04.
