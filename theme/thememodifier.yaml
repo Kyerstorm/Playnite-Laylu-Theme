@@ -15,6 +15,7 @@ Constants:
 - LayluCardPlayButton: 'Play button on the hovered cover'
 - LayluCardGlow: 'Glow around the hovered, selected and running cover'
 - LayluCardFavouriteMark: 'Star on favourite covers'
+- LayluCardInfoButton: 'Info button on the hovered cover, to open and close the details panel'
 - LayluCardPlayerCount: 'Live Steam player count on the hovered cover (Steam News and Players Viewer)'
 - Details
 - LayluUseLogo: 'Use the game logo as the title when one exists'

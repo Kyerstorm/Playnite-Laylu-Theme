@@ -17,6 +17,34 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Laylu: round buttons on the hovered cover (Play and Info). Accent fill by default.
+         The buttons do not change when the pointer is on them (the cursor still turns to a hand). Any change
+         redraws only the button's patch, and redrawing a patch of the rounded cover (its OpacityMask) left a
+         1px dark seam at the patch's left edge under display scaling. Square covers did not show it; a
+         BitmapCache on the cover did not cure it -->
+    <Style x:Key="LayluCardRoundButton" TargetType="Button">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="FontFamily" Value="{StaticResource FontIcoFont}" />
+        <Setter Property="Background" Value="{DynamicResource GlyphBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrushDark}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Ellipse Fill="{TemplateBinding Background}" />
+                        <TextBlock Text="{TemplateBinding Content}"
+                                   FontFamily="{TemplateBinding FontFamily}"
+                                   FontSize="{TemplateBinding FontSize}"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="GridViewItemTemplate" TargetType="{x:Type GameListItem}">
         <Setter Property="Template">
             <Setter.Value>
@@ -186,40 +214,34 @@
                                 <StackPanel Orientation="Horizontal" Name="GameControls" Visibility="Collapsed"
                                             Tag="{DynamicResource LayluCardPlayButton}"
                                             VerticalAlignment="Center" HorizontalAlignment="Center">
-                                    <Button Name="PART_ButtonPlay" Width="48" Height="48" FontSize="22"
-                                            IsTabStop="False" Cursor="Hand"
-                                            Content="&#xec74;" FontFamily="{StaticResource FontIcoFont}">
-                                        <Button.Style>
-                                            <Style TargetType="Button">
-                                                <Setter Property="Background" Value="{DynamicResource GlyphBrush}" />
-                                                <Setter Property="Foreground" Value="{DynamicResource TextBrushDark}" />
-                                                <Setter Property="Opacity" Value="0.9" />
-                                                <Setter Property="Template">
-                                                    <Setter.Value>
-                                                        <ControlTemplate TargetType="Button">
-                                                            <Grid>
-                                                                <Ellipse Fill="{TemplateBinding Background}" />
-                                                                <TextBlock Text="{TemplateBinding Content}"
-                                                                           FontFamily="{TemplateBinding FontFamily}"
-                                                                           FontSize="{TemplateBinding FontSize}"
-                                                                           Foreground="{TemplateBinding Foreground}"
-                                                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                                            </Grid>
-                                                        </ControlTemplate>
-                                                    </Setter.Value>
-                                                </Setter>
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Opacity" Value="1" />
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button>
-                                    <!-- Kept for Playnite; not shown, the details panel is always open -->
-                                    <Button Name="PART_ButtonInfo" Style="{StaticResource SimpleButton}"
-                                            Visibility="Collapsed"
-                                            Content="&#xef4f;" FontFamily="{StaticResource FontIcoFont}" />
+                                    <Button Name="PART_ButtonPlay" Style="{StaticResource LayluCardRoundButton}"
+                                            Width="48" Height="48" FontSize="22" VerticalAlignment="Center"
+                                            Background="{DynamicResource PopupBackgroundBrush}"
+                                            Foreground="{DynamicResource TextBrush}"
+                                            Content="&#xec74;" />
+                                    <!-- Info: one spot, two buttons, so it toggles the Grid details panel.
+                                         Playnite wires PART_ButtonInfo to open the panel only, and sets that command
+                                         in code, so a trigger cannot swap it. While the panel is open (Playnite's
+                                         GridViewSideBarVisible) a plain button that closes it takes its place.
+                                         Same size and colours as Play: dark circles with light glyphs.
+                                         The host's Tag carries the option -->
+                                    <Grid x:Name="InfoHost" Tag="{DynamicResource LayluCardInfoButton}"
+                                          Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <Button Name="PART_ButtonInfo" Style="{StaticResource LayluCardRoundButton}"
+                                                Width="48" Height="48" FontSize="20"
+                                                Background="{DynamicResource PopupBackgroundBrush}"
+                                                Foreground="{DynamicResource TextBrush}"
+                                                ToolTip="Show game details"
+                                                Content="&#xef4f;" />
+                                        <Button x:Name="InfoClose" Style="{StaticResource LayluCardRoundButton}"
+                                                Width="48" Height="48" FontSize="20"
+                                                Background="{DynamicResource PopupBackgroundBrush}"
+                                                Foreground="{DynamicResource TextBrush}"
+                                                ToolTip="Hide game details"
+                                                Command="{MainViewModel CloseGameSideBarCommand}"
+                                                Visibility="Collapsed"
+                                                Content="&#xef4f;" />
+                                    </Grid>
                                 </StackPanel>
                             </Grid>
                             <TextBlock Text="{Binding DisplayName}"
@@ -263,6 +285,13 @@
                         <!-- Options. These come last so they win over the state triggers above -->
                         <Trigger SourceName="GameControls" Property="Tag" Value="{StaticResource False}">
                             <Setter Property="Visibility" Value="Collapsed" TargetName="GameControls"/>
+                        </Trigger>
+                        <DataTrigger Binding="{Settings GridViewSideBarVisible}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="PART_ButtonInfo"/>
+                            <Setter Property="Visibility" Value="Visible" TargetName="InfoClose"/>
+                        </DataTrigger>
+                        <Trigger SourceName="InfoHost" Property="Tag" Value="{StaticResource False}">
+                            <Setter Property="Visibility" Value="Collapsed" TargetName="InfoHost"/>
                         </Trigger>
                         <Trigger SourceName="NewsViewer_PlayersInGameViewerControl" Property="Tag" Value="{StaticResource False}">
                             <Setter Property="Visibility" Value="Collapsed" TargetName="NewsViewer_PlayersInGameViewerControl"/>

@@ -83,6 +83,7 @@ Install the ThemeModifier extension to change these. Without it, the defaults ap
 | Grid | Play button on the hovered cover | on |
 | Grid | Glow around the hovered, selected and running cover | on |
 | Grid | Star on favourite covers | off |
+| Grid | Info button on the hovered cover, to open and close the details panel | on |
 | Grid | Live Steam player count on the hovered cover, from Steam News and Players Viewer | on |
 | Details | Use the game logo as the title when one exists | on |
 | Details | Dim the title strip and logo while the trailer plays | on |

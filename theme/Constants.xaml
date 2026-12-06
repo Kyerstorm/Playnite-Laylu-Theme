@@ -26,6 +26,7 @@
     <sys:Boolean x:Key="LayluCardGlow">True</sys:Boolean>
     <sys:Boolean x:Key="LayluCardFavouriteMark">False</sys:Boolean>
     <sys:Boolean x:Key="LayluCardPlayerCount">True</sys:Boolean>
+    <sys:Boolean x:Key="LayluCardInfoButton">True</sys:Boolean>
     <sys:Boolean x:Key="LayluUseLogo">True</sys:Boolean>
     <sys:Boolean x:Key="LayluTrailerFade">True</sys:Boolean>
     <sys:Boolean x:Key="LayluHltbBar">False</sys:Boolean>
