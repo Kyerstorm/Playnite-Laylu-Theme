@@ -46,7 +46,7 @@ All optional. Each part appears only when its extension is installed and has som
 | Playnite Achievements | Unlocked / total in the stats strip; Achievements tab |
 | GameActivity | Play-time chart in the Activity tab |
 | Screenshot Utilities | Media tab |
-| News Viewer | News tab |
+| Steam News and Players Viewer | News tab; live player count on the hovered cover in Grid view |
 | Review Viewer | Reviews tab |
 | CheckDlc | DLC tab |
 | Game Relations | Related tab |

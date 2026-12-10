@@ -2,24 +2,28 @@
 
 The newest numbered entry must match `Version` in `theme/theme.yaml`; `tools/check.ps1` enforces it.
 
-## Unreleased (1.2.2)
+## 1.2.2
+
+Released 2026-12-10.
 
 ### Added
 
-- The number of people playing a Steam game right now, in a pill at the top left of the hovered cover in Grid view, from Steam News and Players Viewer. It shows only for games the extension has a count for. On by default; switch it off under Grid in ThemeModifier
-- An "i" button beside Play on the hovered cover in Grid view that opens and closes the details panel. Playnite remembers whether the panel is open. On by default; switch it off under Grid in ThemeModifier. The Play button option hides both
+- **Live Steam player count on Grid covers.** A pill on the hovered cover, from Steam News and Players Viewer. On by default; switch it off under Grid in ThemeModifier.
+- **Info ("i") button on Grid covers.** Beside Play; opens and closes the details panel. On by default; switch it off under Grid in ThemeModifier.
 
 ### Changed
 
-- The top bar's view and extension buttons sit together in the centre of the window, with the logo, search and filter on the left and progress and notifications on the right. Playnite's setting for the side of the extension buttons now decides whether they come before or after the view buttons
+- **Centred top bar.** The view and extension buttons now sit together in the middle, with search on the left and notifications on the right.
 
 ### Fixed
 
-- A thin dark line at the left of the Play button when the pointer was on it, on rounded covers with Windows display scaling. The buttons on a cover no longer brighten under the pointer, which is what caused it; the pointer still turns into a hand
+- **No more dark line beside the Play button** on rounded covers with Windows display scaling.
 
 ### Removed
 
-- "Playing Now" from the stats strip on the details page. Universal Steam Player Count is no longer used
+- **"Playing Now" in the details page stats strip.** The player count moved to the Grid cover; Universal Steam Player Count is no longer used.
+
+All existing settings carry over.
 
 ## 1.2.1
 

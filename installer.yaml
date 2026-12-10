@@ -1,5 +1,15 @@
 AddonId: Laylu_8766de46-0b2f-4c87-9538-b591f5c6a239
 Packages:
+  - Version: 1.2.2
+    RequiredApiVersion: 2.10.0
+    ReleaseDate: 2026-12-10
+    PackageUrl: https://github.com/Kyerstorm/Playnite-Laylu-Theme/releases/download/v1.2.2/Laylu_8766de46-0b2f-4c87-9538-b591f5c6a239_1_2_2.pthm
+    Changelog:
+      - Live Steam player count on the hovered cover in Grid view, from Steam News and Players Viewer; switch it off under Grid in ThemeModifier
+      - An info button beside Play on the hovered Grid cover opens and closes the details panel; switch it off under Grid in ThemeModifier
+      - The top bar's view and extension buttons now sit together in the centre of the window
+      - Fixed a thin dark line at the left of the Play button on rounded covers with display scaling
+      - Playing Now has left the details page stats strip; Universal Steam Player Count is no longer used
   - Version: 1.2.1
     RequiredApiVersion: 2.10.0
     ReleaseDate: 2026-12-04
