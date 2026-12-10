@@ -91,7 +91,7 @@ Priorities: P0 essential, P1 first release, P2 enhancement, P3 later.
 | F-15 | Trailer hero | Muted trailer when one exists, else artwork fading to black, else a black band | P1 | Extra Metadata Loader. **Reference** `IsAnyVideoAvailable` | All three cases render without gaps |
 | F-16 | Trailer overlay fade | Logo and stats strip fade out a few seconds into playback | P2 | **Reference** `ExtraMetadataLoader` `IsVideoPlaying` | Overlay returns when playback stops |
 | F-17 | Logo title | Game logo when available, text otherwise | P1 | **Reference** `IsLogoAvailable` | Never both, never neither |
-| F-18 | Stats strip | Playtime, time to beat, ratings, achievements (unlocked/total), players online | P1 | Native; HowLongToBeat; Playnite Achievements; Steam News and Players Viewer | Each cell hides when its source is missing; strip closes up |
+| F-18 | Stats strip | Playtime, time to beat, ratings, achievements (unlocked/total). Players online moved to the hovered Grid cover in 1.2.2 (D-113) | P1 | Native; HowLongToBeat; Playnite Achievements | Each cell hides when its source is missing; strip closes up |
 | F-19 | Ratings out of 10 | Scores shown as a number out of 10; falls back to out of 100 | P1 | **Verified** `MathConverter` exists; its parameter syntax is **Unverified** | One format used consistently |
 | F-20 | Details tabs | Overview, Media, Achievements, Activity, DLC, Related, News, Reviews, Notes; collapsible sections inside; a tab with nothing to show is hidden | P1 | Extensions in section C | No tab opens onto an empty panel |
 | F-21 | Metadata fields | Native fields. Tags, features, series, age rating, region, source, version, install folder sit in a "more" section | P1 | none | Fields render for a game with full metadata and one with almost none |
@@ -124,7 +124,7 @@ Every row is **Not yet verified** against the installed version until it is buil
 | Playnite Achievements 4.0.1 | Stats strip, Achievements tab | `ModernTheme.UnlockedCount`, `ModernTheme.AchievementCount`, list and stats controls | `PlayniteAchievements` | Reference: Dune Rev |
 | GameActivity 3.6 | Activity tab | `HasData`, chart controls | `playnite-gameactivity-plugin` | Reference: three themes |
 | Screenshot Utilities 0.9.1 | Media tab | Viewer control, `IsViewerControlVisible` | `ScreenshotUtilities_485d682f-73e9-4d54-b16f-b8dd49e88f90` | Reference: Apocrypha only |
-| Steam News and Players Viewer 1.39 | Stats strip, News tab | Players control, news control. No raw player count found | `NewsViewer_15e03ffe-90f6-4e8e-bd4d-94514777481d` | Reference: only `ReviewsAvailable` is read as a value |
+| Steam News and Players Viewer 1.39 | Grid cover (players online, from 1.2.2), News tab | `PlayersInGameViewerControl`, news control. No raw player count found | `NewsViewer_15e03ffe-90f6-4e8e-bd4d-94514777481d` | Reference: only `ReviewsAvailable` is read as a value |
 | Steam Reviews Viewer 2.60 | Reviews tab | Reviews control, `IsControlVisible` | `Review_Viewer_ca24e37a-76d9-49bf-89ab-d3cba4a54bd1` | Reference: Apocrypha, Harmony |
 | CheckDlc 1.4.1 | DLC tab | `HasData`, list controls | `playnite-checkdlc-plugin` | Reference: three themes |
 | Game Relations 1.10 | Related tab | Four controls and their `...ControlSettings.IsVisible` | `GameRelations_a4c15d63-9ab4-4d96-9a0c-8f9b35d43a1f` | Reference: Apocrypha, Harmony |
@@ -134,7 +134,7 @@ Every row is **Not yet verified** against the installed version until it is buil
 | Theme Options | none | | | Rejected |
 | SuccessStory, ScreenshotsVisualizer, DuplicateHider, BackgroundChanger, Library Management, SystemChecker, CheckLocalizations | none in first release | | | Not installed; cannot be tested |
 
-Consequence for F-18: players online is hosted as the extension's own control, so that one cell may not match the rest of the strip.
+Consequence for players online: it is hosted as the extension's own control, so it may not match the rest of the theme. Until 1.2.2 it was a cell in the F-18 strip (Universal Steam Player Count); it is now a pill on the hovered Grid cover, from Steam News and Players Viewer (D-113).
 
 ---
 
